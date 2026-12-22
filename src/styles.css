@@ -155,11 +155,21 @@
 }
 
 @layer base {
-  * {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
     border-color: var(--color-border);
   }
 
+  html {
+    overflow-x: hidden;
+    background-color: var(--color-background);
+  }
+
   body {
+    margin: 0;
+    overflow-x: hidden;
     background-color: var(--color-background);
     color: var(--color-foreground);
   }
@@ -182,9 +192,11 @@ body {
   overflow: hidden;
   padding: clamp(24px, 4vw, 58px) 20px 30px;
   background:
-    radial-gradient(ellipse at 50% 2%, color-mix(in oklch, var(--gold) 11%, transparent), transparent 34rem),
-    radial-gradient(ellipse at 0% 60%, oklch(0.23 0.018 75 / 36%), transparent 31rem),
+    radial-gradient(circle at 50% 0%, color-mix(in oklch, var(--gold) 14%, transparent), transparent 28rem),
+    radial-gradient(circle at 0% 62%, oklch(0.23 0.018 75 / 38%), transparent 28rem),
+    radial-gradient(circle, oklch(0.82 0.09 83 / 10%) 1px, transparent 1.5px),
     var(--background);
+  background-size: auto, auto, 42px 42px, auto;
 }
 
 .luxury-page::before {
@@ -192,7 +204,7 @@ body {
   z-index: -1;
   inset: 0;
   pointer-events: none;
-  background-image: repeating-linear-gradient(90deg, transparent 0, transparent 87px, oklch(0.8 0.05 83 / 8%) 88px);
+  background-image: linear-gradient(180deg, oklch(0.8 0.05 83 / 4%), transparent 23rem);
   content: "";
 }
 
@@ -256,21 +268,21 @@ body {
 .logo-medallion {
   position: relative;
   display: grid;
-  width: 218px;
+  width: min(218px, 64vw);
   aspect-ratio: 1;
   place-items: center;
   overflow: hidden;
-  border: 1px solid color-mix(in oklch, var(--gold) 51%, transparent);
-  border-radius: 50%;
+  border: 1px solid color-mix(in oklch, var(--gold) 63%, transparent);
+  border-radius: 30px;
   background: oklch(0.1 0.008 78);
-  box-shadow: 0 0 0 7px color-mix(in oklch, var(--gold) 5%, transparent), 0 0 54px color-mix(in oklch, var(--gold) 15%, transparent), inset 0 0 30px oklch(0 0 0 / 48%);
+  box-shadow: 0 0 0 8px color-mix(in oklch, var(--gold) 5%, transparent), 0 18px 45px oklch(0 0 0 / 35%), inset 0 0 30px oklch(0 0 0 / 48%);
 }
 
 .logo-medallion::after {
   position: absolute;
   inset: 8px;
   border: 1px solid oklch(0.85 0.075 86 / 21%);
-  border-radius: inherit;
+  border-radius: 23px;
   pointer-events: none;
   content: "";
 }
@@ -278,25 +290,41 @@ body {
 .brand-logo { display: block; width: 100%; height: 100%; object-fit: cover; }
 
 .brand-name {
-  margin: 26px 0 0;
+  display: block;
+  max-width: 100%;
+  margin: 28px 0 0;
   color: var(--foreground);
   font-family: "Manrope", sans-serif;
-  font-size: clamp(2.4rem, 5vw, 3.65rem);
+  font-size: clamp(2rem, 10vw, 3.65rem);
   font-weight: 800;
-  letter-spacing: 0.21em;
+  letter-spacing: clamp(0.12em, 1.8vw, 0.21em);
   line-height: 1;
-  text-indent: 0.21em;
+  text-indent: clamp(0.12em, 1.8vw, 0.21em);
+  white-space: nowrap;
 }
 
 .brand-service {
-  margin: 10px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 13px 0 0;
   color: var(--gold);
   font-family: "Manrope", sans-serif;
-  font-size: 0.88rem;
+  font-size: 0.82rem;
   font-weight: 700;
-  letter-spacing: 0.31em;
-  text-indent: 0.31em;
+  letter-spacing: 0.28em;
+  text-indent: 0.28em;
 }
+
+.brand-service::before,
+.brand-service::after {
+  width: clamp(25px, 8vw, 54px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-deep));
+  content: "";
+}
+
+.brand-service::after { transform: rotate(180deg); }
 
 .brand-welcome { margin: 15px 0 0; color: var(--muted-foreground); font-size: 0.99rem; }
 
@@ -318,7 +346,13 @@ body {
   backdrop-filter: blur(18px);
 }
 
-.social-panel { padding: clamp(20px, 2.5vw, 29px); }
+.social-panel {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
 .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 21px; }
 .section-overline { display: block; margin-bottom: 5px; color: var(--gold); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; }
 
@@ -337,20 +371,20 @@ body {
   background: color-mix(in oklch, var(--gold) 7%, transparent);
 }
 
-.social-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+.social-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 
 .social-card {
   display: grid;
   grid-template-columns: 42px minmax(0, 1fr) 16px;
   align-items: center;
   gap: 11px;
-  min-height: 82px;
-  padding: 14px 13px;
-  border: 1px solid oklch(1 0 0 / 6%);
-  border-radius: 14px;
+  min-height: 76px;
+  padding: 12px 13px;
+  border: 1px solid color-mix(in oklch, var(--gold) 28%, var(--border));
+  border-radius: 18px;
   color: inherit;
   text-decoration: none;
-  background: linear-gradient(130deg, oklch(1 0 0 / 3%), oklch(1 0 0 / 1%));
+  background: linear-gradient(135deg, oklch(0.18 0.015 78 / 88%), oklch(0.11 0.01 78 / 94%));
   transition: transform 220ms ease, border-color 220ms ease, background 220ms ease, box-shadow 220ms ease;
 }
 
@@ -378,21 +412,22 @@ body {
 
 .social-card:hover .social-icon { color: var(--primary-foreground); background: var(--gold); }
 .social-copy { display: flex; min-width: 0; flex-direction: column; gap: 3px; }
-.social-name { color: var(--foreground); font-family: "Manrope", sans-serif; font-size: 0.91rem; font-weight: 700; }
-.social-detail { overflow: hidden; color: var(--muted-foreground); font-size: 0.68rem; text-overflow: ellipsis; white-space: nowrap; }
+.social-name { color: var(--foreground); font-size: 1rem; font-weight: 700; line-height: 1.35; }
+.social-detail { overflow: hidden; color: var(--muted-foreground); font-size: 0.7rem; text-overflow: ellipsis; white-space: nowrap; }
 .social-arrow { color: color-mix(in oklch, var(--gold) 72%, var(--muted-foreground)); transition: transform 220ms ease; }
 .social-card:hover .social-arrow { transform: translate(-2px, -2px); }
 
 .cash-panel {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 7px 16px;
-  padding: 20px 24px;
+  gap: 0;
+  padding: 25px 22px 22px;
+  text-align: center;
 }
 
-.cash-copy h2 { font-family: "Manrope", sans-serif; font-size: 1.03rem; letter-spacing: 0.025em; }
-.cash-number { margin: 7px 0 0; color: var(--gold-light); font-family: "Manrope", sans-serif; font-size: 1.15rem; font-weight: 700; letter-spacing: 0.1em; }
+.cash-copy h2 { font-size: 1.45rem; font-weight: 700; }
+.cash-number { margin: 12px 0 20px; color: var(--gold-light); font-family: "Manrope", sans-serif; font-size: clamp(2rem, 9vw, 3rem); font-weight: 800; letter-spacing: 0.08em; line-height: 1; }
 
 .copy-button {
   display: inline-flex;
@@ -408,10 +443,9 @@ body {
   transition: transform 180ms ease, background 180ms ease, border-color 180ms ease, opacity 180ms ease;
 }
 
-.copy-button { min-height: 43px; padding: 0 14px; color: var(--gold-light); background: color-mix(in oklch, var(--gold) 9%, transparent); }
-.copy-button:hover { background: color-mix(in oklch, var(--gold) 17%, transparent); }
-.copy-button:hover { transform: translateY(-2px); border-color: var(--gold); }
-.copy-message { min-height: 1.2em; margin: 0; color: var(--gold-light); font-size: 0.7rem; }
+.copy-button { width: min(100%, 380px); min-height: 52px; padding: 0 18px; color: var(--primary-foreground); background: linear-gradient(135deg, var(--gold-light), var(--gold)); box-shadow: 0 10px 24px color-mix(in oklch, var(--gold) 18%, transparent); }
+.copy-button:hover { transform: translateY(-2px); border-color: var(--gold-light); background: linear-gradient(135deg, oklch(0.95 0.05 88), var(--gold)); }
+.copy-message { min-height: 1.2em; margin: 10px 0 0; color: var(--gold-light); font-size: 0.72rem; }
 
 .site-footer { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 31px; color: color-mix(in oklch, var(--gold-light) 70%, var(--muted-foreground)); font-family: "Manrope", sans-serif; font-size: 0.64rem; font-weight: 600; letter-spacing: 0.15em; }
 .site-footer .footer-rule { width: min(70px, 12vw); opacity: 0.62; }
@@ -430,14 +464,20 @@ body {
   .luxury-page { padding: 21px 13px 24px; }
   .brand-kicker { margin-bottom: 18px; font-size: 0.69rem; }
   .logo-medallion { width: 178px; }
-  .brand-name { margin-top: 22px; font-size: 2.35rem; }
-  .brand-service { font-size: 0.76rem; }
-  .brand-welcome { max-width: 290px; margin-top: 12px; font-size: 0.86rem; }
-  .content-stack { margin-top: 24px; }
-  .social-grid { grid-template-columns: minmax(0, 1fr); gap: 9px; }
-  .social-card { min-height: 73px; }
-  .cash-panel { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 20px 18px; }
-  .copy-button { width: 100%; min-height: 48px; font-size: 0.82rem; }
+  .brand-name { margin-top: 23px; }
+  .brand-service { gap: 10px; font-size: 0.72rem; }
+  .brand-welcome { max-width: 300px; margin-top: 14px; font-size: 0.88rem; line-height: 1.8; }
+  .content-stack { margin-top: 28px; }
+  .section-heading { margin-bottom: 15px; }
+  .social-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .social-card { min-height: 70px; }
+  .cash-panel { padding: 24px 18px 20px; }
+  .copy-button { min-height: 52px; font-size: 0.84rem; }
+}
+
+@media (min-width: 761px) {
+  .social-panel,
+  .cash-panel { width: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {

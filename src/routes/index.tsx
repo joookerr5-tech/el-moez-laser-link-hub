@@ -11,25 +11,25 @@ const WHATSAPP_URL = "https://wa.me/201141990282";
 
 const socialLinks: { name: string; detail: string; href: string; Icon: IconType }[] = [
   {
-    name: "Instagram",
-    detail: "تابع أعمالنا الجديدة",
-    href: "https://www.instagram.com/elmoez01",
-    Icon: SiInstagram,
-  },
-  {
-    name: "Facebook",
+    name: "فيسبوك",
     detail: "كن قريبًا من مجتمعنا",
     href: "https://www.facebook.com/share/1KVmVvYAvL/",
     Icon: SiFacebook,
   },
   {
-    name: "TikTok",
+    name: "تيك توك",
     detail: "شاهد لمحات من أعمالنا",
     href: "https://vm.tiktok.com/ZS9aGkbVReS83-hFT7Y/",
     Icon: SiTiktok,
   },
   {
-    name: "WhatsApp",
+    name: "إنستغرام",
+    detail: "تابع أحدث أعمالنا",
+    href: "https://www.instagram.com/elmoez01",
+    Icon: SiInstagram,
+  },
+  {
+    name: "واتساب",
     detail: "+20 114 199 0282",
     href: WHATSAPP_URL,
     Icon: SiWhatsapp,
@@ -125,10 +125,10 @@ function Index() {
                     <Icon size={21} aria-hidden="true" />
                   </span>
                   <span className="social-copy">
-                    <span className="social-name" dir="ltr">
+                    <span className="social-name" dir="rtl">
                       {name}
                     </span>
-                    <span className="social-detail" dir={name === "WhatsApp" ? "ltr" : "rtl"}>
+                    <span className="social-detail" dir={name === "واتساب" ? "ltr" : "rtl"}>
                       {detail}
                     </span>
                   </span>
@@ -140,8 +140,8 @@ function Index() {
 
           <section className="luxury-panel cash-panel" aria-labelledby="cash-title">
             <div className="cash-copy">
-              <span className="section-overline">وسيلة دفع مباشرة</span>
-              <h2 id="cash-title">Cash Number</h2>
+              <span className="section-overline">CASH NUMBER</span>
+              <h2 id="cash-title">رقم الكاش</h2>
               <p className="cash-number" dir="ltr">
                 <bdi>{CASH_NUMBER}</bdi>
               </p>
