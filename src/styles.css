@@ -452,11 +452,29 @@ body {
   .brand-name { margin-top: 23px; }
   .brand-service { gap: 10px; font-size: 0.72rem; }
   .brand-welcome { max-width: 300px; margin-top: 14px; font-size: 0.88rem; line-height: 1.8; }
-  .content-stack { margin-top: 28px; }
-  .section-heading { margin-bottom: 15px; }
-  .social-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .social-card { min-height: 70px; }
-  .cash-panel { padding: 24px 18px 20px; }
+  .content-stack { margin-top: 24px; }
+  .section-heading { margin-bottom: 12px; }
+  .social-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .social-card {
+    grid-template-columns: 34px minmax(0, 1fr) 12px;
+    gap: 7px;
+    min-height: 82px;
+    padding: 10px 8px;
+    border-radius: 15px;
+  }
+  .social-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+  }
+  .social-icon svg { width: 18px; height: 18px; }
+  .social-name { font-size: 0.88rem; }
+  .social-detail { font-size: 0.62rem; }
+  .social-arrow { width: 12px; height: 12px; }
+  .cash-panel { padding: 21px 18px 18px; }
   .copy-button { min-height: 52px; font-size: 0.84rem; }
 }
 
