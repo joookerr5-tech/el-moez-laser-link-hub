@@ -4,8 +4,6 @@ import { useState } from "react";
 import { SiFacebook, SiInstagram, SiTiktok, SiWhatsapp } from "react-icons/si";
 import type { IconType } from "react-icons";
 
-import logoAsset from "@/assets/el-moez-logo.png.asset.json";
-
 const CASH_NUMBER = "01091840187";
 const WHATSAPP_URL = "https://wa.me/201141990282";
 
@@ -70,9 +68,6 @@ function Index() {
 
   return (
     <div className="luxury-page" dir="rtl">
-      <div className="ambient-glow ambient-glow-one" aria-hidden="true" />
-      <div className="ambient-glow ambient-glow-two" aria-hidden="true" />
-
       <main className="site-shell">
         <header className="brand-intro">
           <div className="brand-kicker">
@@ -85,9 +80,16 @@ function Index() {
           <div className="logo-medallion">
             <img
               className="brand-logo"
-              src={logoAsset.url}
+              src="/el-moez-logo.webp"
               alt="شعار EL MOEZ – Laser Services"
+              width={512}
+              height={512}
               fetchPriority="high"
+              decoding="async"
+              onError={(event) => {
+                event.currentTarget.onerror = null;
+                event.currentTarget.src = "/favicon-192.png";
+              }}
             />
           </div>
 
